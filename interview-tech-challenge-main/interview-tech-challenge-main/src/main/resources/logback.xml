@@ -1,0 +1,26 @@
+<configuration>
+
+    <!-- Define a console appender that outputs JSON -->
+    <appender name="jsonConsole" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <!-- You can customize the JSON output here if needed -->
+        </encoder>
+    </appender>
+
+    <!-- Define a traditional text appender for easier development reading -->
+    <appender name="textConsole" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %X - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 
+      ROOT logger configuration. 
+      To see JSON logs, change the ref to "jsonConsole".
+      To see plain text logs, use "textConsole".
+    -->
+    <root level="INFO">
+        <appender-ref ref="jsonConsole" />
+    </root>
+
+</configuration>
